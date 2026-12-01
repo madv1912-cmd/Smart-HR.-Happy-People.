@@ -1,16 +1,67 @@
-# Adhi's HRMS — Front-end demo
+# Adhi's HRMS — Fresh company onboarding starter
 
-## Start
-Extract the ZIP and open `index.html` in a modern browser.
+This is a fresh, multi-company HRMS application starter. It does **not** contain demo companies, demo users, or pre-populated employee data.
 
-## Demo logins
-- HR / Admin: `hr@adhis.demo` / `demo123`
-- Employee: `employee@adhis.demo` / `demo123`
+## What happens on first use
+1. Open the application.
+2. Select **Create company account**.
+3. Enter the company administrator's name, work email, company name and password.
+4. Adhi's creates a new company workspace and first administrator account.
+5. The dashboard starts empty. The administrator adds employees and begins using HR modules.
 
-Choose the matching role on the login screen.
+## Employee account flow
+1. HR adds an employee record.
+2. HR selects **Invite** for that employee.
+3. The server creates a one-time invitation link, valid for 72 hours.
+4. HR shares the link securely with the employee.
+5. The employee opens it, chooses a password and activates their account.
+6. The employee signs in to their own employee portal.
 
-## Modules
-Dashboard, employee directory, attendance, leave requests and approvals, sample payroll register, recruitment vacancies, HR document drafts, CSV reports, settings and employee self-service.
+## Included foundation
+- Company self-registration and sign-in
+- First registered user becomes that company's administrator
+- Multi-company data separation at API query level
+- Password hashing with bcrypt
+- Server-side session cookie
+- Employee directory with empty initial state
+- Employee invitation and account activation
+- Leave request submission and HR approval/rejection
+- Attendance check-in
+- Company profile settings
+- Empty module states for payroll, recruitment, documents and reports
 
-## Important
-This is a front-end prototype. It stores demo changes in the current browser's localStorage; there is no server, real authentication, secure role enforcement, multi-user sync, encrypted database, audit log, backups, WPS processing or validated payroll/legal calculations. Do not enter real sensitive employee or payroll data. Before production use, add a secure backend/database, real authentication and server-side role permissions, encryption, audit logging, backups, and a privacy/legal review for the applicable jurisdiction.
+## Run locally
+Requires Node.js 20+.
+
+```bash
+npm install
+```
+
+Set a unique session secret, then run:
+
+```bash
+# macOS / Linux
+SESSION_SECRET="replace-with-a-long-random-secret" npm start
+
+# Windows PowerShell
+$env:SESSION_SECRET="replace-with-a-long-random-secret"
+npm start
+```
+
+Open `http://localhost:3000`.
+
+The SQLite database `adhis.sqlite` is created automatically on first start. No seed data is inserted.
+
+## Important production work still required
+This is a functional development starter, not yet a production-certified HRMS. Before onboarding a real company or storing employee information:
+- Use HTTPS and a persistent session store (not Express MemoryStore).
+- Set secure secrets through deployment environment variables.
+- Add CSRF protection, rate limiting, password reset, MFA and email verification.
+- Add admin management, employee deactivation, invitation resend/revoke, audit logs and backup/restore.
+- Add tested tenant-isolation and authorization tests for every API.
+- Configure a production database (e.g. PostgreSQL), migrations and automated backups.
+- Implement payroll rules for the target jurisdiction, WPS integration where applicable, payslips and statutory calculations only after legal/accounting validation.
+- Add recruitment, document storage with access controls, performance, shifts, overtime, assets and advanced reports.
+- Complete a privacy/security review and applicable data protection compliance review.
+
+**Data warning:** Use fictional information only while evaluating this starter. Do not upload real employee, identity, banking, medical or payroll data until the production security and compliance work is complete.
