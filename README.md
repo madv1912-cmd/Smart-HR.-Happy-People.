@@ -65,3 +65,13 @@ This is a functional development starter, not yet a production-certified HRMS. B
 - Complete a privacy/security review and applicable data protection compliance review.
 
 **Data warning:** Use fictional information only while evaluating this starter. Do not upload real employee, identity, banking, medical or payroll data until the production security and compliance work is complete.
+
+
+## Important: GitHub Pages vs running HRMS
+
+The CSS and JavaScript asset links are now relative (`./style.css`, `./app.js`) so the interface can load correctly from a GitHub Pages project URL or a subfolder.
+
+However, GitHub Pages hosts static files only. It cannot run this project's Node.js/Express API or SQLite database. Therefore:
+- Use GitHub Pages only for a static visual preview (the registration/login forms will not create real accounts there).
+- To use company registration, employee records, attendance, leave, and invitations, run the app with Node.js using `npm install` and `npm start`, or deploy the Node.js server and database to a backend host.
+- This is still an MVP starter, not a production-certified HRMS. Payroll, recruitment, document management, and reporting need full implementation before selling it to companies.
